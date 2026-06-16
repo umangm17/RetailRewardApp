@@ -12,12 +12,15 @@ import { getMonthlyRewards, getTotalRewards } from "./Utils/rewardUtils";
 function RetailApp() {
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const loadData = async () => {
       try {
         const data = await fetchTransactions();
         setTransactions(data);
+      } catch (err) {
+        setError(err.message);
       } finally {
         setLoading(false);
       }
@@ -28,6 +31,10 @@ function RetailApp() {
 
   if (loading) {
     return <h2>Loading Transactions...</h2>;
+  }
+
+  if (error) {
+    return <h2>Error : {error}</h2>;
   }
 
   const monthlyRewards = getMonthlyRewards(transactions);

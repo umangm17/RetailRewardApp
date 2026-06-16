@@ -1,10 +1,13 @@
 import "./App.css";
 import RetailApp from "./Retail/RetailApp";
+import ErrorBoundary from "./Retail/ErrorBoundary/ErrorBoundary";
 
 function App() {
   return (
     <div className="App">
-      <RetailApp />
+      <ErrorBoundary>
+        <RetailApp />
+      </ErrorBoundary>
     </div>
   );
 }

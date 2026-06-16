@@ -1,9 +1,9 @@
-import transactions from "../Retail/Data/transactions";
-
 export const fetchTransactions = async () => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(transactions);
-    }, 1000);
-  });
+  const response = await fetch("/transactions.json");
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch transactions");
+  }
+
+  return await response.json();
 };

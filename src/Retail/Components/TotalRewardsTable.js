@@ -13,7 +13,8 @@ const TotalRewardsTable = ({ data }) => {
 
         <tbody>
           {data.map((item) => (
-            <tr key={item.customerName}>
+            // <tr key={item.customerName}>
+            <tr key={item.customerId}>
               <td>{item.customerName}</td>
               <td>{item.totalRewardPoints}</td>
             </tr>

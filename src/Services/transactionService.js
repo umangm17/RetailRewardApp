@@ -1,9 +1,23 @@
 export const fetchTransactions = async () => {
-  const response = await fetch("/transactions.json");
+  try {
+    const response = await fetch("/transactions.json");
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch transactions");
+    if (!response.ok) {
+      throw new Error(`API Error: ${response.status}`);
+    }
+
+    try {
+      const data = await response.json();
+
+      if (!Array.isArray(data)) {
+        throw new Error("Invalid transactions format");
+      }
+
+      return data;
+    } catch {
+      throw new Error("Invalid JSON response");
+    }
+  } catch (error) {
+    throw error;
   }
-
-  return await response.json();
 };
